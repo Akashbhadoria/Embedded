@@ -1,0 +1,145 @@
+
+Merging object attributes
+
+
+Discarded input sections
+
+ .group         0x00000000        0xc /tmp/cctU0Ium.o
+ .group         0x00000000        0xc /tmp/cctU0Ium.o
+ .group         0x00000000        0xc /tmp/cctU0Ium.o
+ .group         0x00000000        0xc /tmp/cctU0Ium.o
+ .group         0x00000000        0xc /tmp/cctU0Ium.o
+ .group         0x00000000        0xc /tmp/cctU0Ium.o
+ .group         0x00000000        0xc /tmp/cctU0Ium.o
+ .group         0x00000000        0xc /tmp/cctU0Ium.o
+ .group         0x00000000        0xc /tmp/cctU0Ium.o
+ .text          0x00000000        0x0 /tmp/cctU0Ium.o
+ .data          0x00000000        0x0 /tmp/cctU0Ium.o
+ .bss           0x00000000        0x0 /tmp/cctU0Ium.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+flash            0x08000000         0x00200000         xr
+sram             0x20000000         0x00030000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD /tmp/cctU0Ium.o
+                0x20030000                        _estack = (ORIGIN (sram) + LENGTH (sram))
+
+.vectors        0x08000000      0x270
+ *(.vectors)
+ .vectors       0x08000000      0x270 /tmp/cctU0Ium.o
+                0x08000000                tab
+
+.text           0x08000270      0x13c
+ *(.text*)
+ .text.SysTick_Handler
+                0x08000270       0x10 /tmp/cctU0Ium.o
+                0x08000270                SysTick_Handler
+ .text.timer_expired
+                0x08000280       0x26 /tmp/cctU0Ium.o
+                0x08000280                timer_expired
+ *fill*         0x080002a6        0x2 
+ .text.startup.main
+                0x080002a8       0xc8 /tmp/cctU0Ium.o
+                0x080002a8                main
+ .text._reset   0x08000370       0x3c /tmp/cctU0Ium.o
+                0x08000370                _reset
+
+.glue_7         0x080003ac        0x0
+ .glue_7        0x080003ac        0x0 linker stubs
+
+.glue_7t        0x080003ac        0x0
+ .glue_7t       0x080003ac        0x0 linker stubs
+
+.vfp11_veneer   0x080003ac        0x0
+ .vfp11_veneer  0x080003ac        0x0 linker stubs
+
+.v4_bx          0x080003ac        0x0
+ .v4_bx         0x080003ac        0x0 linker stubs
+
+.iplt           0x080003ac        0x0
+ .iplt          0x080003ac        0x0 /tmp/cctU0Ium.o
+
+.rel.dyn        0x080003ac        0x0
+ .rel.iplt      0x080003ac        0x0 /tmp/cctU0Ium.o
+
+.rodata
+ *(.rodata*)
+
+.data           0x20000000        0x2 load address 0x080003ac
+                0x20000000                        _sdata = .
+ *(.first_data)
+ *(.data SORT_BY_NAME(.data.*))
+ .data.s_led    0x20000000        0x2 /tmp/cctU0Ium.o
+                0x20000002                        _edata = .
+                0x080003ac                        _sidata = LOADADDR (.data)
+
+.igot.plt       0x20000004        0x0 load address 0x080003ae
+ .igot.plt      0x20000004        0x0 /tmp/cctU0Ium.o
+
+.bss            0x20000004        0x8 load address 0x080003ae
+                0x20000004                        _sbss = .
+ *(.bss SORT_BY_NAME(.bss.*) COMMON)
+ .bss.on.0      0x20000004        0x1 /tmp/cctU0Ium.o
+ *fill*         0x20000005        0x3 
+ .bss.s_ticks   0x20000008        0x4 /tmp/cctU0Ium.o
+                0x2000000c                        _ebss = .
+                0x20000010                        . = ALIGN (0x8)
+                0x20000010                        _end = .
+OUTPUT(firmware.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x00000000      0x751
+ .debug_info    0x00000000      0x751 /tmp/cctU0Ium.o
+
+.debug_abbrev   0x00000000      0x2f0
+ .debug_abbrev  0x00000000      0x2f0 /tmp/cctU0Ium.o
+
+.debug_loclists
+                0x00000000      0x318
+ .debug_loclists
+                0x00000000      0x318 /tmp/cctU0Ium.o
+
+.debug_aranges  0x00000000       0x38
+ .debug_aranges
+                0x00000000       0x38 /tmp/cctU0Ium.o
+
+.debug_rnglists
+                0x00000000       0x71
+ .debug_rnglists
+                0x00000000       0x71 /tmp/cctU0Ium.o
+
+.debug_macro    0x00000000     0x11b5
+ .debug_macro   0x00000000       0xbd /tmp/cctU0Ium.o
+ .debug_macro   0x000000bd      0xaf6 /tmp/cctU0Ium.o
+ .debug_macro   0x00000bb3       0x22 /tmp/cctU0Ium.o
+ .debug_macro   0x00000bd5       0x8e /tmp/cctU0Ium.o
+ .debug_macro   0x00000c63       0x51 /tmp/cctU0Ium.o
+ .debug_macro   0x00000cb4      0x103 /tmp/cctU0Ium.o
+ .debug_macro   0x00000db7       0x6a /tmp/cctU0Ium.o
+ .debug_macro   0x00000e21      0x1df /tmp/cctU0Ium.o
+ .debug_macro   0x00001000       0x10 /tmp/cctU0Ium.o
+ .debug_macro   0x00001010      0x1a5 /tmp/cctU0Ium.o
+
+.debug_line     0x00000000      0x413
+ .debug_line    0x00000000      0x413 /tmp/cctU0Ium.o
+
+.debug_str      0x00000000     0x42d5
+ .debug_str     0x00000000     0x42d5 /tmp/cctU0Ium.o
+                               0x44cc (size before relaxing)
+
+.comment        0x00000000       0x1e
+ .comment       0x00000000       0x1e /tmp/cctU0Ium.o
+                                 0x1f (size before relaxing)
+
+.ARM.attributes
+                0x00000000       0x3a
+ .ARM.attributes
+                0x00000000       0x3a /tmp/cctU0Ium.o
+
+.debug_frame    0x00000000       0x68
+ .debug_frame   0x00000000       0x68 /tmp/cctU0Ium.o
